@@ -30,7 +30,7 @@ const PrivacyPage = () => (
           <tr><td>Push notifications</td><td>Browser notification address, device type</td><td>Send notifications you turn on</td></tr>
           <tr><td>Technical logs and error reports</td><td>API logs (emails and tokens masked), error reports with user ID only</td><td>Run the service, fix bugs</td></tr>
           <tr><td>Staff and admin logs</td><td>Actions by OpenPlan staff in our admin console, with IP and browser</td><td>Keep an accountable record of staff actions</td></tr>
-          <tr><td>Website visitors</td><td>Analytics cookies and IP address, details typed in waitlist or demo forms</td><td>Understand site use, reply to your request</td></tr>
+          <tr><td>Website visitors</td><td>Analytics cookies and IP address (only if you accept), details typed in waitlist or demo forms</td><td>Understand site use, reply to your request</td></tr>
         </tbody>
       </LegalTable>
       <p>We use aggregated usage information, which does not identify any person or reveal your content, to run and improve our website, app and services. We send you messages about your account and the service, including important product updates.</p>
@@ -65,7 +65,7 @@ const PrivacyPage = () => (
     <LegalSection n={6} title="Cookies">
       <ul>
         <li><strong>The app</strong> uses cookies needed to keep you signed in. It uses Google Analytics cookies only if you click <em>Accept</em> on its cookie banner; you can change your choice at any time in the app under Settings → Profile → Privacy.</li>
-        <li><strong>Our website</strong> uses Google Analytics cookies when you visit it. The contact page shows a Google map and our booking calendar is provided by Calendly, which may set their own cookies. You can block or delete cookies in your browser settings.</li>
+        <li><strong>Our website</strong> uses Google Analytics cookies only if you click <em>Accept</em> on its cookie banner. You can change your choice at any time with <em>Cookie settings</em> at the bottom of the website. The contact page shows a Google map and our booking calendar is provided by Calendly, which may set their own cookies. You can also block or delete cookies in your browser settings.</li>
         <li>We do not use advertising cookies.</li>
       </ul>
     </LegalSection>
@@ -84,7 +84,7 @@ const PrivacyPage = () => (
           <tr><td>Sarvam AI</td><td>Voice-to-text</td><td>India</td></tr>
           <tr><td>Resend</td><td>Sending email</td><td>Sent from Japan; stored in the United States</td></tr>
           <tr><td>Stripe, Razorpay</td><td>Payment processing (cards, UPI, net banking) for paid plans</td><td>Various</td></tr>
-          <tr><td>Google</td><td>Drive, Sheets, Meet, Calendar (only what you connect); Analytics (website, and the app only if you accept); Maps on our contact page; storing website form entries</td><td>Various</td></tr>
+          <tr><td>Google</td><td>Drive, Sheets, Meet, Calendar (only what you connect); Analytics (website and app, only if you accept); Maps on our contact page; storing website form entries</td><td>Various</td></tr>
           <tr><td>Sentry</td><td>Error monitoring (user ID only)</td><td>May be outside India</td></tr>
           <tr><td>Cloudflare, Calendly</td><td>Bot protection, demo booking</td><td>Various</td></tr>
           <tr><td>Vercel</td><td>Serving website and app</td><td>Global network (may be outside India)</td></tr>
