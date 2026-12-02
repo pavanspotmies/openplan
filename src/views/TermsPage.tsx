@@ -99,7 +99,7 @@ const TermsPage = () => (
     <LegalSection n={12} title="Changes, Supplementary Agreements, Place of Jurisdiction, Applicable Law">
       <p><strong>Changes.</strong> We may update these Terms. We post the new version with a new date and tell you in the app or by email at least 30 days before changes that matter to you take effect. If you keep using the Service afterwards, you accept them.</p>
       <p><strong>Supplementary agreements.</strong> These Terms, the Privacy Notice and, where it applies, the Data Processing Addendum are the whole agreement on the Service. If a part is invalid, the rest applies. Not enforcing a right straight away is not a waiver. You may not transfer these Terms without consent; we may transfer them in a merger or sale of our business. Notices go to your account email or appear in the app.</p>
-      <p><strong>Jurisdiction and law.</strong> These Terms are governed by the laws of India. The courts at Visakhapatnam, Andhra Pradesh have exclusive jurisdiction.</p>
+      <p><strong>Jurisdiction and law.</strong> These Terms are governed by the laws of India.</p>
     </LegalSection>
 
     <LegalPart id="part-b" title="B. Workspace and Subscription Terms" />
