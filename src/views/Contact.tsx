@@ -18,10 +18,7 @@ import React, { useState } from "react";
 import { submitToGoogleSheets } from "@/lib/googleSheets";
 import CaptchaField from "@/components/CaptchaField";
 import { LIMITS, stripMarkup } from "@/lib/sanitize";
-import CalendlyEmbed, {
-  BOOKING_EMBED_URL,
-  BOOKING_URL,
-} from "@/components/CalendlyEmbed";
+import { BOOKING_URL, openBookingInNewTab } from "@/lib/booking";
 
 const SUBJECTS = [
   { value: "general", label: "General Inquiry" },
@@ -41,7 +38,7 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [submitErrorMessage, setSubmitErrorMessage] = useState("");
-  const [submittedInfo, setSubmittedInfo] = useState<{ name: string; email: string } | null>(null);
+  const [bookingTabBlocked, setBookingTabBlocked] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,13 +60,13 @@ const Contact = () => {
         message,
         captchaToken,
       });
-      setSubmittedInfo({ name, email });
       setName("");
       setEmail("");
       setSubject("");
       setMessage("");
       setCaptchaResetTrigger((prev) => prev + 1);
       setSubmitStatus("success");
+      setBookingTabBlocked(!openBookingInNewTab());
     } catch (error) {
       setSubmitStatus("error");
       setSubmitErrorMessage(
@@ -187,27 +184,32 @@ const Contact = () => {
                   <CheckCircle className="h-12 w-12 text-green-400" />
                   <h2 className="text-xl font-semibold">Thanks for reaching out!</h2>
                   <p className="text-muted-foreground max-w-sm">
-                    Our team will get back to you shortly. Want to talk sooner? Grab a time below.
+                    {bookingTabBlocked
+                      ? "Our team will get back to you shortly. Click below to open the booking calendar in a new tab."
+                      : "Our team will get back to you shortly. The booking calendar has opened in a new tab."}
                   </p>
-
-                  <div className="w-full mt-2">
-                    <CalendlyEmbed
-                      url={BOOKING_URL}
-                      embedUrl={BOOKING_EMBED_URL}
-                      prefill={submittedInfo ?? undefined}
-                    />
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <Button asChild>
+                      <a
+                        href={BOOKING_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open booking calendar
+                        <ExternalLink className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setSubmitStatus("idle");
+                        setBookingTabBlocked(false);
+                      }}
+                    >
+                      Send another message
+                    </Button>
                   </div>
-
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => {
-                      setSubmitStatus("idle");
-                      setSubmittedInfo(null);
-                    }}
-                  >
-                    Send another message
-                  </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit}>
