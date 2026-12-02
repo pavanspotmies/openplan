@@ -18,9 +18,10 @@ import React, { useState } from "react";
 import { submitToGoogleSheets } from "@/lib/googleSheets";
 import CaptchaField from "@/components/CaptchaField";
 import { LIMITS, stripMarkup } from "@/lib/sanitize";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
-
-const CALENDLY_URL = "https://calendly.com/sekhar-javvadi/introduction-meeting";
+import CalendlyEmbed, {
+  BOOKING_EMBED_URL,
+  BOOKING_URL,
+} from "@/components/CalendlyEmbed";
 
 const SUBJECTS = [
   { value: "general", label: "General Inquiry" },
@@ -187,7 +188,11 @@ const Contact = () => {
                   </p>
 
                   <div className="w-full mt-2">
-                    <CalendlyEmbed url={CALENDLY_URL} prefill={submittedInfo ?? undefined} />
+                    <CalendlyEmbed
+                      url={BOOKING_URL}
+                      embedUrl={BOOKING_EMBED_URL}
+                      prefill={submittedInfo ?? undefined}
+                    />
                   </div>
 
                   <Button

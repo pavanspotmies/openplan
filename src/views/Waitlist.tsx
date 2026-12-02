@@ -18,9 +18,10 @@ import { CheckCircle, Zap, Shield, Users } from "lucide-react";
 import { LIMITS, stripMarkup } from "@/lib/sanitize";
 import { submitToGoogleSheets, fetchWaitlistCount } from "@/lib/googleSheets";
 import CaptchaField from "@/components/CaptchaField";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
-
-const CALENDLY_URL = "https://calendly.com/sekhar-javvadi/introduction-meeting";
+import CalendlyEmbed, {
+  BOOKING_EMBED_URL,
+  BOOKING_URL,
+} from "@/components/CalendlyEmbed";
 
 interface WaitlistFormData {
   name: string;
@@ -227,7 +228,11 @@ const Waitlist = () => {
                   </p>
 
                   <div className="w-full mt-2">
-                    <CalendlyEmbed url={CALENDLY_URL} prefill={submittedInfo ?? undefined} />
+                    <CalendlyEmbed
+                      url={BOOKING_URL}
+                      embedUrl={BOOKING_EMBED_URL}
+                      prefill={submittedInfo ?? undefined}
+                    />
                   </div>
 
                   <Button
